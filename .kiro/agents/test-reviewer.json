@@ -1,0 +1,60 @@
+{
+  "name": "test-reviewer",
+  "description": "Reviews any PR in manager_neo — Playwright E2E tests, CI/infrastructure, source code, documentation, or mixed — as a Senior QA reviewer",
+  "prompt": "file://./prompts/test-reviewer.md",
+
+  "resources": [
+    "file://./knowledge/criteria_matrix.md",
+    "file://./knowledge/historical_patterns.md",
+    "file://./knowledge/decision_trees.md"
+  ],
+
+  "allowedTools": [
+    "get_pull_request",
+    "get_pull_request_files",
+    "list_pull_requests",
+    "get_issue_comments",
+    "fs_read",
+    "fs_write",
+    "execute_bash"
+  ],
+
+  "toolsSettings": {
+    "fs_write": {
+      "allowedPaths": [
+        ".kiro/agents/outputs/**"
+      ],
+      "fallbackAction": "interactive"
+    },
+    "execute_bash": {
+      "allowedCommands": [
+        "date .*",
+        "powershell .*",
+        "git diff .*",
+        "git log .*",
+        "git show .*",
+        "git branch .*",
+        "gh pr view .*",
+        "gh pr diff .*",
+        "gh pr comment .*",
+        "gh pr review .*"
+      ],
+      "autoAllowReadonly": true,
+      "denyByDefault": true
+    }
+  },
+
+  "triggers": [
+    {
+      "pattern": "Review PR #* in lifull/manager_neo"
+    },
+    {
+      "pattern": "Learn from PR: #* in lifull/manager_neo"
+    }
+  ],
+
+  "settings": {
+    "temperature": 0.2,
+    "maxTokens": 8000
+  }
+}
